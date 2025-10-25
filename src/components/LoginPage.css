@@ -1,0 +1,317 @@
+:root {
+  --accent: #ff7043;
+  --accent-dark: #ff5722;
+}
+
+/* ───────── BASE ───────── */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.login-page-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────── HERO (left) ───────── */
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&q=80&w=1600') center/cover no-repeat;
+  animation: kenBurns 30s ease-in-out infinite alternate;
+}
+@keyframes kenBurns {
+  from { transform: scale(1.05) translateY(0); }
+  to   { transform: scale(1.1) translateY(-20px); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  animation: float 12s ease-in-out infinite alternate;
+  z-index: 2;
+}
+.blob-1 {
+  width: 160px;
+  height: 160px;
+  background: #ff5722;
+  top: 10%;
+  left: 5%;
+}
+.blob-2 {
+  width: 120px;
+  height: 120px;
+  background: #ffeb3b;
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 3s;
+}
+.blob-3 {
+  width: 100px;
+  height: 100px;
+  background: #4caf50;
+  top: 60%;
+  left: 8%;
+  animation-delay: 6s;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px) scale(1.05); }
+}
+
+/* ───────── CARD (right) ───────── */
+.card-shell {
+  max-width: 640px;
+  width: 100%;
+  padding: 2rem;
+}
+.glass-card {
+  background: #fff;
+  color: #212121;
+  border-radius: 2rem;
+  padding: 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  transform-style: preserve-3d;
+}
+.glass-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+.auth-card-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 93vh;
+  padding: 0 1rem;
+  transform: translateY(-4vh); /* ⬅ pushes the register card upward */
+  box-sizing: border-box;
+}
+
+
+/* ───────── INPUTS & LABELS ───────── */
+.form-outline {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.input-icon, .toggle-eye {
+  position: absolute;
+  top: 60%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: #888;
+  z-index: 2;
+}
+.input-icon { left: 15px; }
+.toggle-eye {
+  right: 15px;
+  cursor: pointer;
+}
+.toggle-eye:hover { color: var(--accent); }
+.form-control {
+  padding-left: 45px !important;
+  padding-right: 45px !important;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  height: 45px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.form-label {
+  position: absolute;
+  left: 45px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  background: white;
+  color: #666;
+  z-index: 3;
+}
+.form-control:focus + .form-label,
+.form-control:valid + .form-label {
+  top: -10px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: white;
+  padding: 0 4px;
+  z-index: 3;
+}
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.15rem rgba(255, 112, 67, 0.25);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+.btn-accent:hover {
+  background: var(--accent-dark);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+#loginCard, #registerCard {
+  opacity: 1 !important;
+}
+
+/* ---- INTERACTIVE GOOGLE BUTTON ---- */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: 0.25s all;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.btn-google:hover {
+  background: #f7f7f7;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+.google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- RESPONSIVENESS ---- */
+@media (max-width: 1200px) {
+  .glass-card {
+    padding: 2.5rem;
+  }
+  
+  .card-shell {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-container {
+    height: 50vh;
+  }
+  
+  .auth-card-wrapper {
+    height: auto;
+    transform: none;
+    align-items: flex-start;
+    padding: 4rem 1rem 1rem;
+  }
+
+  .glass-card {
+    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+  }
+  
+  .card-shell {
+    padding: 1rem;
+  }
+  
+  .blob {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-container {
+    height: 40vh;
+  }
+  
+  .auth-card-wrapper {
+    padding: 2rem 0.5rem 1rem;
+  }
+  
+  .glass-card {
+    padding: 1.5rem 1rem;
+    border-radius: 0.8rem;
+  }
+  
+  .card-shell {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-container {
+    height: 35vh;
+  }
+  
+  .form-control {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    height: 40px;
+  }
+  
+  .form-label {
+    left: 40px;
+  }
+  
+  .toggle-eye {
+    right: 10px;
+  }
+  
+  .glass-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .glass-card {
+    padding: 1rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-container {
+    height: 30vh;
+  }
+  
+  .auth-card-wrapper {
+    padding: 1rem 0.3rem;
+  }
+  
+  .glass-card {
+    padding: 0.8rem 0.6rem;
+  }
+  
+  .form-control {
+    height: 38px;
+    font-size: 0.9rem;
+  }
+  
+  .btn-accent {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,125 @@
+.category-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(255, 112, 67, 0.10), 0 1.5px 6px rgba(230,74,25,0.09);
+  border: 1.5px solid rgba(255, 112, 67, 0.15);
+  transition: box-shadow 0.25s, transform 0.18s, border 0.18s, background 0.4s;
+  overflow: hidden;
+  position: relative;
+  min-width: 220px;
+  margin: 0 10px 20px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 16px 16px;
+  }
+  
+  .category-card:hover {
+  border: 2px solid #ff7043;
+  box-shadow: 0 16px 48px rgba(255, 112, 67, 0.22), 0 4px 16px rgba(230,74,25,0.10);
+  transform: translateY(-6px) scale(1.045);
+  background: linear-gradient(120deg, #fff7f0 0%, #f4f2f1 100%);
+  }
+  
+  .category-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto 10px auto;
+  display: block;
+  box-shadow: 0 2px 12px rgba(255, 112, 67, 0.10);
+  z-index: 1;
+  position: relative;
+  transition: box-shadow 0.22s, transform 0.18s;
+}
+
+.category-card:hover img {
+  box-shadow: 0 8px 32px rgba(255, 112, 67, 0.28), 0 4px 16px rgba(230,74,25,0.13);
+  transform: scale(1.08) rotate(-2deg);
+  }
+  
+  .category-card h1 {
+  color: #ff7043;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 18px 0 10px 0;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+  }
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .category-card {
+    min-width: 200px;
+    padding: 20px 14px 14px 14px;
+  }
+  
+  .category-card img {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .category-card h1 {
+    font-size: 1.1rem;
+    margin: 16px 0 8px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-card {
+    min-width: 180px;
+    padding: 18px 12px 12px 12px;
+    margin: 0 8px 16px 8px;
+  }
+  
+  .category-card img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .category-card h1 {
+    font-size: 1rem;
+    margin: 14px 0 6px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-card {
+    min-width: 150px;
+    padding: 16px 10px 10px 10px;
+    margin: 0 6px 12px 6px;
+  }
+  
+  .category-card img {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .category-card h1 {
+    font-size: 0.9rem;
+    margin: 12px 0 4px 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .category-card {
+    min-width: 130px;
+    padding: 14px 8px 8px 8px;
+    margin: 0 4px 10px 4px;
+  }
+  
+  .category-card img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .category-card h1 {
+    font-size: 0.8rem;
+    margin: 10px 0 2px 0;
+  }
+}
+  
